@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أناقة - متجر الملابس النسائية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            kufi: ['Noto Kufi Arabic', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Noto Kufi Arabic', 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #e5e5e5; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4d4d4; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      opacity: 0;
+    }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .high-contrast body,
+    .high-contrast .bg-white { background-color: #000000 !important; }
+    .high-contrast .bg-neutral-50,
+    .high-contrast .bg-stone-50 { background-color: #1a1a1a !important; }
+    .high-contrast .text-neutral-900,
+    .high-contrast .text-stone-900 { color: #FFFFFF !important; }
+    .high-contrast .text-neutral-600,
+    .high-contrast .text-stone-500 { color: #FFD700 !important; }
+    .high-contrast .text-neutral-500 { color: #CCCCCC !important; }
+    .high-contrast .text-neutral-400 { color: #AAAAAA !important; }
+    .high-contrast .border-neutral-200,
+    .high-contrast .border-stone-200 { border-color: #FFD700 !important; }
+    .high-contrast .bg-neutral-100 { background-color: #2a2a2a !important; }
+    .high-contrast .hover\:bg-neutral-50:hover { background-color: #2a2a2a !important; }
+    .high-contrast .shadow-lg { box-shadow: 0 0 0 2px #FFD700 !important; }
+    .high-contrast .bg-neutral-950 { background-color: #000000 !important; }
+    .high-contrast .border-neutral-800 { border-color: #FFD700 !important; }
+    .high-contrast .bg-neutral-800 { background-color: #1a1a1a !important; }
+    .high-contrast nav { background-color: rgba(0,0,0,0.95) !important; }
+
+    .zoom-content { transition: font-size 0.3s ease; }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 transition-all duration-300">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 h-16 bg-white/85 backdrop-blur-md border-b border-neutral-200 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
+      <a href="#" onclick="showPage('home')" class="text-xl font-semibold tracking-tight">أناقة</a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#" onclick="showPage('home')" data-nav="home" class="nav-link text-sm font-medium text-neutral-900 transition-colors duration-300">الرئيسية</a>
+        <a href="#" onclick="showPage('dresses')" data-nav="dresses" class="nav-link text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors duration-300">فساتين</a>
+        <a href="#" onclick="showPage('pants')" data-nav="pants" class="nav-link text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors duration-300">بناطيل</a>
+        <a href="#" onclick="showPage('blouses')" data-nav="blouses" class="nav-link text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors duration-300">بلايز</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="zoomOut()" title="تصغير الخط" class="w-9 h-9 rounded-lg border border-neutral-200 flex items-center justify-center hover:bg-neutral-50 transition-colors duration-200 text-neutral-500 hover:text-neutral-900">
+          <span class="text-sm font-bold">−</span>
+        </button>
+        <span id="zoomLevel" class="text-xs text-neutral-400 font-medium w-10 text-center">100%</span>
+        <button onclick="zoomIn()" title="تكبير الخط" class="w-9 h-9 rounded-lg border border-neutral-200 flex items-center justify-center hover:bg-neutral-50 transition-colors duration-200 text-neutral-500 hover:text-neutral-900">
+          <span class="text-sm font-bold">+</span>
+        </button>
+        <button onclick="toggleContrast()" title="تباين الألوان" class="w-9 h-9 rounded-lg border border-neutral-200 flex items-center justify-center hover:bg-neutral-50 transition-colors duration-200 text-neutral-500 hover:text-neutral-900 mr-1">
+          <span class="iconify" data-icon="lucide:contrast" data-width="16"></span>
+        </button>
+        <button onclick="toggleMobileMenu()" class="md:hidden w-9 h-9 rounded-lg border border-neutral-200 flex items-center justify-center hover:bg-neutral-50 transition-colors duration-200">
+          <span class="iconify" data-icon="lucide:menu" data-width="18"></span>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-b border-neutral-200 px-6 py-4 space-y-3">
+      <a href="#" onclick="showPage('home'); toggleMobileMenu()" class="block text-sm font-medium text-neutral-900">الرئيسية</a>
+      <a href="#" onclick="showPage('dresses'); toggleMobileMenu()" class="block text-sm font-medium text-neutral-500">فساتين</a>
+      <a href="#" onclick="showPage('pants'); toggleMobileMenu()" class="block text-sm font-medium text-neutral-500">بناطيل</a>
+      <a href="#" onclick="showPage('blouses'); toggleMobileMenu()" class="block text-sm font-medium text-neutral-500">بلايز</a>
+    </div>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-neutral-900 text-white text-sm px-5 py-3 rounded-xl shadow-lg transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- ==================== HOME ==================== -->
+  <div id="page-home" class="page active zoom-content">
+    <!-- Hero -->
+    <section class="relative h-[80vh] flex items-center justify-center text-center overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&h=900&fit=crop&q=80" alt="Hero" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-black/40"></div>
+      <div class="relative z-10 max-w-3xl mx-auto px-6">
+        <p class="text-white/70 text-xs font-medium uppercase tracking-widest mb-4 animate-fade-in-up">مجموعة 2025 الجديدة</p>
+        <h1 class="text-5xl md:text-7xl font-semibold text-white leading-tight tracking-tight mb-6 animate-fade-in-up delay-100">اكتشفي أناقتك</h1>
+        <p class="text-white/80 text-base md:text-lg leading-relaxed mb-8 animate-fade-in-up delay-200">تشكيلة فريدة من الفساتين والبناطيل والبلايز المصممة خصيصاً لتبرز جمالك</p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center animate-fade-in-up delay-300">
+          <button onclick="showPage('dresses')" class="bg-white text-neutral-900 text-sm font-medium px-8 py-3.5 rounded-lg hover:bg-neutral-100 transition-colors duration-300">تسوقي الآن</button>
+          <button onclick="showPage('dresses')" class="border border-white/30 text-white text-sm font-medium px-8 py-3.5 rounded-lg hover:bg-white/10 transition-colors duration-300">اكتشفي المجموعة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section class="py-20 px-6 bg-neutral-50">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12 animate-fade-in-up">
+          <p class="text-xs font-medium uppercase tracking-widest text-neutral-400 mb-3">فيديوهات</p>
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">استكشفي مجموعتنا بالفيديو</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Dress Video -->
+          <div class="group relative rounded-xl overflow-hidden cursor-pointer animate-fade-in-up delay-100 bg-black">
+            <video class="w-full h-80 object-cover" controls>
+              <source src="https://videos.pexels.com/video-files/11735606/11735606-uhd_1440_2560_60fps.mp4" type="video/mp4">
+              متصفحك لا يدعم الفيديو
+            </video>
+            <div class="absolute bottom-0 right-0 left-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white text-lg font-semibold">فساتين أنيقة</h3>
+              <p class="text-white/70 text-sm">تشكيلة فساتين حديثة وأنيقة</p>
+            </div>
+          </div>
+
+          <!-- T-Shirt Video -->
+          <div class="group relative rounded-xl overflow-hidden cursor-pointer animate-fade-in-up delay-200 bg-black">
+            <video class="w-full h-80 object-cover" controls>
+              <source src="https://videos.pexels.com/video-files/7325836/7325836-uhd_2732_1440_25fps.mp4" type="video/mp4">
+              متصفحك لا يدعم الفيديو
+            </video>
+            <div class="absolute bottom-0 right-0 left-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white text-lg font-semibold">تيشيرتات مريحة</h3>
+              <p class="text-white/70 text-sm">تيشيرتات بأقمشة عالية الجودة</p>
+            </div>
+          </div>
+
+          <!-- Pants Video -->
+          <div class="group relative rounded-xl overflow-hidden cursor-pointer animate-fade-in-up delay-300 bg-black">
+            <video class="w-full h-80 object-cover" controls>
+              <source src="https://videos.pexels.com/video-files/7394172/7394172-uhd_2560_1440_30fps.mp4" type="video/mp4">
+              متصفحك لا يدعم الفيديو
+            </video>
+            <div class="absolute bottom-0 right-0 left-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+              <h3 class="text-white text-lg font-semibold">بناطيل عصرية</h3>
+              <p class="text-white/70 text-sm">بناطيل بتصاميم عصرية وراقية</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-12 animate-fade-in-up">
+          <p class="text-xs font-medium uppercase tracking-widest text-neutral-400 mb-3">التصنيفات</p>
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">تصفحي حسب الفئة</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div onclick="showPage('dresses')" class="group relative h-96 rounded-xl overflow-hidden cursor-pointer animate-fade-in-up delay-100">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop&q=80" alt="فساتين" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-0 right-0 left-0 p-6">
+              <h3 class="text-white text-xl font-semibold mb-1">فساتين</h3>
+              <p class="text-white/70 text-sm">+24 قطعة جديدة</p>
+            </div>
+          </div>
+          <div onclick="showPage('pants')" class="group relative h-96 rounded-xl overflow-hidden cursor-pointer animate-fade-in-up delay-200">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=600&h=800&fit=crop&q=80" alt="بناطيل" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-0 right-0 left-0 p-6">
+              <h3 class="text-white text-xl font-semibold mb-1">بناطيل</h3>
+              <p class="text-white/70 text-sm">+18 قطعة جديدة</p>
+            </div>
+          </div>
+          <div onclick="showPage('blouses')" class="group relative h-96 rounded-xl overflow-hidden cursor-pointer animate-fade-in-up delay-300">
+            <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=600&h=800&fit=crop&q=80" alt="بلايز" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-0 right-0 left-0 p-6">
+              <h3 class="text-white text-xl font-semibold mb-1">بلايز</h3>
+              <p class="text-white/70 text-sm">+20 قطعة جديدة</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="py-20 px-6 bg-neutral-50">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex items-end justify-between mb-12">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-neutral-400 mb-3">مميز</p>
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">الأكثر مبيعاً</h2>
+          </div>
+          <button onclick="showPage('dresses')" class="text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors duration-300 flex items-center gap-1">
+            عرض الكل
+            <span class="iconify" data-icon="lucide:arrow-left" data-width="14"></span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-100" onclick="addToCart('فستان سواريه أسود')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500&h=700&fit=crop&q=80" alt="فستان سواريه أسود" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">خصم 30%</span>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">فساتين</p>
+              <h3 class="text-sm font-medium mb-2">فستان سواريه أسود</h3>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-semibold">245 ر.س</span>
+                <span class="text-xs text-neutral-400 line-through">350 ر.س</span>
+              </div>
+            </div>
+          </div>
+          <div class="group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-200" onclick="addToCart('بنطلون جينز عالي الخصر')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=700&fit=crop&q=80" alt="بنطلون جينز" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">بناطيل</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون جينز عالي الخصر</h3>
+              <span class="text-sm font-semibold">189 ر.س</span>
+            </div>
+          </div>
+          <div class="group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-300" onclick="addToCart('بلوزة حريرية بيضاء')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500&h=700&fit=crop&q=80" alt="بلوزة حريرية" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">جديد</span>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">بلايز</p>
+              <h3 class="text-sm font-medium mb-2">بلوزة حريرية بيضاء</h3>
+              <span class="text-sm font-semibold">155 ر.س</span>
+            </div>
+          </div>
+          <div class="group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-400" onclick="addToCart('فستان كاجوال وردي')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&h=700&fit=crop&q=80" alt="فستان كاجوال" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">فساتين</p>
+              <h3 class="text-sm font-medium mb-2">فستان كاجوال وردي</h3>
+              <span class="text-sm font-semibold">210 ر.س</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner -->
+    <section class="relative py-32 px-6 overflow-hidden">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&h=600&fit=crop&q=80" alt="Banner" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-black/50"></div>
+      <div class="relative z-10 max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-4">خصم 25% على المجموعة الجديدة</h2>
+        <p class="text-white/70 text-base mb-8">استخدمي كود ANAQA25 عند الدفع</p>
+        <button onclick="showPage('dresses')" class="bg-white text-neutral-900 text-sm font-medium px-8 py-3.5 rounded-lg hover:bg-neutral-100 transition-colors duration-300">تسوقي بخصم الآن</button>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 px-6">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-lg bg-neutral-100 flex items-center justify-center">
+            <span class="iconify text-neutral-600" data-icon="lucide:truck" data-width="22"></span>
+          </div>
+          <h3 class="text-sm font-semibold mb-1">شحن مجاني</h3>
+          <p class="text-xs text-neutral-500">للطلبات فوق 300 ر.س</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-lg bg-neutral-100 flex items-center justify-center">
+            <span class="iconify text-neutral-600" data-icon="lucide:refresh-cw" data-width="22"></span>
+          </div>
+          <h3 class="text-sm font-semibold mb-1">إرجاع سهل</h3>
+          <p class="text-xs text-neutral-500">خلال 14 يوم</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-lg bg-neutral-100 flex items-center justify-center">
+            <span class="iconify text-neutral-600" data-icon="lucide:shield-check" data-width="22"></span>
+          </div>
+          <h3 class="text-sm font-semibold mb-1">دفع آمن</h3>
+          <p class="text-xs text-neutral-500">حماية كاملة لبياناتك</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-12 mx-auto mb-4 rounded-lg bg-neutral-100 flex items-center justify-center">
+            <span class="iconify text-neutral-600" data-icon="lucide:headphones" data-width="22"></span>
+          </div>
+          <h3 class="text-sm font-semibold mb-1">دعم متواصل</h3>
+          <p class="text-xs text-neutral-500">خدمة عملاء 24/7</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== DRESSES ==================== -->
+  <div id="page-dresses" class="page zoom-content">
+    <section class="pt-28 pb-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12 animate-fade-in-up">
+          <div class="relative h-64 rounded-2xl overflow-hidden mb-8">
+            <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=1400&h=400&fit=crop&q=80" alt="فساتين" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-semibold text-white tracking-tight">فساتين</h1>
+                <p class="text-white/70 text-sm mt-2">تشكيلة متنوعة تناسب جميع المناسبات</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mb-8 animate-fade-in-up delay-100">
+          <button class="filter-btn bg-neutral-900 text-white text-xs font-medium px-4 py-2 rounded-lg transition-colors duration-200" onclick="filterProducts(this, 'all')">الكل</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'casual')">كاجوال</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'formal')">رسمي</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'evening')">سواريه</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="dressesGrid">
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-100" data-category="evening" onclick="addToCart('فستان سواريه أسود')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">خصم 30%</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">سواريه</p>
+              <h3 class="text-sm font-medium mb-2">فستان سواريه أسود</h3>
+              <div class="flex items-center gap-2"><span class="text-sm font-semibold">245 ر.س</span><span class="text-xs text-neutral-400 line-through">350 ر.س</span></div>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-200" data-category="casual" onclick="addToCart('فستان كاجوال وردي')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">كاجوال</p>
+              <h3 class="text-sm font-medium mb-2">فستان كاجوال وردي</h3>
+              <span class="text-sm font-semibold">210 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-300" data-category="formal" onclick="addToCart('فستان رسمي أزرق')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">جديد</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">رسمي</p>
+              <h3 class="text-sm font-medium mb-2">فستان رسمي أزرق</h3>
+              <span class="text-sm font-semibold">320 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-400" data-category="evening" onclick="addToCart('فستان سواريه أحمر')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1550639525-c97d455acf70?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">سواريه</p>
+              <h3 class="text-sm font-medium mb-2">فستان سواريه أحمر</h3>
+              <span class="text-sm font-semibold">280 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-100" data-category="casual" onclick="addToCart('فستان قطني أبيض')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">كاجوال</p>
+              <h3 class="text-sm font-medium mb-2">فستان قطني أبيض</h3>
+              <span class="text-sm font-semibold">175 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-200" data-category="formal" onclick="addToCart('فستان رسمي أخضر')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">خصم 20%</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">رسمي</p>
+              <h3 class="text-sm font-medium mb-2">فستان رسمي أخضر</h3>
+              <div class="flex items-center gap-2"><span class="text-sm font-semibold">256 ر.س</span><span class="text-xs text-neutral-400 line-through">320 ر.س</span></div>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-300" data-category="casual" onclick="addToCart('فستان يوناني مطبوع')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1596783074918-c84cb06531ca?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">كاجوال</p>
+              <h3 class="text-sm font-medium mb-2">فستان يوناني مطبوع</h3>
+              <span class="text-sm font-semibold">195 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-400" data-category="evening" onclick="addToCart('فستان سواريه ذهبي')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">جديد</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">سواريه</p>
+              <h3 class="text-sm font-medium mb-2">فستان سواريه ذهبي</h3>
+              <span class="text-sm font-semibold">390 ر.س</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== PANTS ==================== -->
+  <div id="page-pants" class="page zoom-content">
+    <section class="pt-28 pb-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12 animate-fade-in-up">
+          <div class="relative h-64 rounded-2xl overflow-hidden mb-8">
+            <img src="https://images.unsplash.com/photo-1542272604-787c62d465d1?w=1400&h=400&fit=crop&q=80" alt="بناطيل" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-semibold text-white tracking-tight">بناطيل</h1>
+                <p class="text-white/70 text-sm mt-2">راحة وأناقة في كل خطوة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mb-8 animate-fade-in-up delay-100">
+          <button class="filter-btn bg-neutral-900 text-white text-xs font-medium px-4 py-2 rounded-lg transition-colors duration-200" onclick="filterProducts(this, 'all')">الكل</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'jeans')">جينز</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'formal')">رسمي</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'casual')">كاجوال</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="pantsGrid">
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-100" data-category="jeans" onclick="addToCart('بنطلون جينز عالي الخصر')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">جينز</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون جينز عالي الخصر</h3>
+              <span class="text-sm font-semibold">189 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-200" data-category="formal" onclick="addToCart('بنطلون رسمي أسود')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">جديد</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">رسمي</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون رسمي أسود</h3>
+              <span class="text-sm font-semibold">245 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-300" data-category="casual" onclick="addToCart('بنطلون كتان بيج')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1506629082632-11c279e2a5c7?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">كاجوال</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون كتان بيج</h3>
+              <span class="text-sm font-semibold">165 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-400" data-category="jeans" onclick="addToCart('بنطلون جينز مرقع')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1542272604-787c62d465d1?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">خصم 15%</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">جينز</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون جينز مرقع</h3>
+              <div class="flex items-center gap-2"><span class="text-sm font-semibold">170 ر.س</span><span class="text-xs text-neutral-400 line-through">200 ر.س</span></div>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-100" data-category="formal" onclick="addToCart('بنطلون حريري رمادي')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">رسمي</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون حريري رمادي</h3>
+              <span class="text-sm font-semibold">220 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-200" data-category="casual" onclick="addToCart('بنطلون رياضي أسود')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1506629082632-11c279e2a5c7?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">كاجوال</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون رياضي أسود</h3>
+              <span class="text-sm font-semibold">145 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-300" data-category="jeans" onclick="addToCart('بنطلون جينز أزرق فاتح')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">جينز</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون جينز أزرق فاتح</h3>
+              <span class="text-sm font-semibold">195 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-400" data-category="formal" onclick="addToCart('بنطلون كتان أبيض')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1542272604-787c62d465d1?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">مستقيم</p>
+              <h3 class="text-sm font-medium mb-2">بنطلون كتان أبيض</h3>
+              <span class="text-sm font-semibold">130 ر.س</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== BLOUSES ==================== -->
+  <div id="page-blouses" class="page zoom-content">
+    <section class="pt-28 pb-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-12 animate-fade-in-up">
+          <div class="relative h-64 rounded-2xl overflow-hidden mb-8">
+            <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=1400&h=400&fit=crop&q=80" alt="بلايز" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black/40"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-semibold text-white tracking-tight">بلايز</h1>
+                <p class="text-white/70 text-sm mt-2">أناقة وتنوع لكل إطلالة</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 mb-8 animate-fade-in-up delay-100">
+          <button class="filter-btn bg-neutral-900 text-white text-xs font-medium px-4 py-2 rounded-lg transition-colors duration-200" onclick="filterProducts(this, 'all')">الكل</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'silk')">حرير</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'cotton')">قطن</button>
+          <button class="filter-btn bg-neutral-100 text-neutral-600 text-xs font-medium px-4 py-2 rounded-lg hover:bg-neutral-200 transition-colors duration-200" onclick="filterProducts(this, 'shirt')">قميص</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="blousesGrid">
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-100" data-category="silk" onclick="addToCart('بلوزة حريرية بيضاء')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">جديد</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">حرير</p>
+              <h3 class="text-sm font-medium mb-2">بلوزة حريرية بيضاء</h3>
+              <span class="text-sm font-semibold">155 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-200" data-category="cotton" onclick="addToCart('بلوزة قطنية مطبوعة')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">قطن</p>
+              <h3 class="text-sm font-medium mb-2">بلوزة قطنية مطبوعة</h3>
+              <span class="text-sm font-semibold">95 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-300" data-category="shirt" onclick="addToCart('قميص أبيض كلاسيك')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-semibold px-2.5 py-1 rounded-full">خصم 25%</span>
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">قميص</p>
+              <h3 class="text-sm font-medium mb-2">قميص أبيض كلاسيك</h3>
+              <div class="flex items-center gap-2"><span class="text-sm font-semibold">112 ر.س</span><span class="text-xs text-neutral-400 line-through">150 ر.س</span></div>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-400" data-category="silk" onclick="addToCart('بلوزة حريرية بلون الخوخ')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">حرير</p>
+              <h3 class="text-sm font-medium mb-2">بلوزة حريرية بلون الخوخ</h3>
+              <span class="text-sm font-semibold">175 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-100" data-category="cotton" onclick="addToCart('بلوزة قطنية صفراء')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">قطن</p>
+              <h3 class="text-sm font-medium mb-2">بلوزة قطنية صفراء</h3>
+              <span class="text-sm font-semibold">85 ر.س</span>
+            </div>
+          </div>
+          <div class="product-card group bg-white rounded-xl overflow-hidden border border-neutral-200 hover:shadow-lg transition-all duration-300 cursor-pointer animate-fade-in-up delay-200" data-category="shirt" onclick="addToCart('قميص كتان أزرق فاتح')">
+            <div class="relative h-72 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=500&h=700&fit=crop&q=80" alt="" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-300 flex items-center justify-center">
+                <span class="iconify text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300" data-icon="lucide:shopping-bag" data-width="24"></span>
+              </div>
+            </div>
+            <div class="p-4">
+              <p class="text-xs text-neutral-400 mb-1">قميص</p>
+              <h3 class="text-sm font-medium mb-2">قميص كتان أزرق فاتح</h3>
+              <span class="text-sm font-semibold">140 ر.س</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-neutral-950 text-white py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <div>
+          <h3 class="text-lg font-semibold mb-4">أناقة</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed">متجركِ المفضل للملابس النسائية العصرية. نقدم لكِ أحدث الصيحات بجودة عالية وأسعار مناسبة.</p>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold mb-4">روابط سريعة</h4>
+          <ul class="space-y-2">
+            <li><a href="#" onclick="showPage('home')" class="text-sm text-neutral-400 hover:text-white transition-colors duration-200">الرئيسية</a></li>
+            <li><a href="#" onclick="showPage('dresses')" class="text-sm text-neutral-400 hover:text-white transition-colors duration-200">فساتين</a></li>
+            <li><a href="#" onclick="showPage('pants')" class="text-sm text-neutral-400 hover:text-white transition-colors duration-200">بناطيل</a></li>
+            <li><a href="#" onclick="showPage('blouses')" class="text-sm text-neutral-400 hover:text-white transition-colors duration-200">بلايز</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold mb-4">المساعدة</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-sm text-neutral-400 hover:text-white transition-colors duration-200">سياسة الإرجاع</a></li>
+            <li><a href="#" class="text-sm text-neutral-400 hover:text-white transition-colors duration-200">الشحن والتوصيل</a></li>
+            <li><a href="#" class="text-sm text-neutral-400 hover:text-white transition-colors duration-200">الأسئلة الشائعة</a></li>
+            <li><a href="#" class="text-sm text-neutral-400 hover:text-white transition-colors duration-200">اتصلي بنا</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-sm font-semibold mb-4">تواصلي معنا</h4>
+          <div class="flex gap-3">
+            <a href="#" class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center hover:bg-neutral-700 transition-colors duration-200">
+              <span class="iconify text-neutral-400" data-icon="lucide:instagram" data-width="18"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center hover:bg-neutral-700 transition-colors duration-200">
+              <span class="iconify text-neutral-400" data-icon="lucide:twitter" data-width="18"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center hover:bg-neutral-700 transition-colors duration-200">
+              <span class="iconify text-neutral-400" data-icon="lucide:facebook" data-width="18"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-neutral-800 pt-8 text-center">
+        <p class="text-xs text-neutral-500">© 2025 أناقة. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(pageName) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + pageName).classList.add('active');
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('text-neutral-900');
+        link.classList.add('text-neutral-500');
+      });
+      const activeNav = document.querySelector(`[data-nav="${pageName}"]`);
+      if (activeNav) {
+        activeNav.classList.remove('text-neutral-500');
+        activeNav.classList.add('text-neutral-900');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const page = document.getElementById('page-' + pageName);
+      page.querySelectorAll('.animate-fade-in-up').forEach(el => {
+        el.style.animation = 'none';
+        el.offsetHeight;
+        el.style.animation = '';
+      });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    let currentZoom = 100;
+    function zoomIn() {
+      if (currentZoom < 150) { currentZoom += 10; applyZoom(); }
+    }
+    function zoomOut() {
+      if (currentZoom > 80) { currentZoom -= 10; applyZoom(); }
+    }
+    function applyZoom() {
+      document.getElementById('zoomLevel').textContent = currentZoom + '%';
+      document.querySelectorAll('.zoom-content').forEach(el => {
+        el.style.fontSize = (currentZoom / 100) * 16 + 'px';
+      });
+    }
+
+    let isHighContrast = false;
+    function toggleContrast() {
+      isHighContrast = !isHighContrast;
+      document.documentElement.classList.toggle('high-contrast', isHighContrast);
+      showToast(isHighContrast ? 'تم تفعيل التباين العالي' : 'تم إيقاف التباين العالي');
+    }
+
+    function filterProducts(btn, category) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('bg-neutral-900', 'text-white');
+        b.classList.add('bg-neutral-100', 'text-neutral-600');
+      });
+      btn.classList.remove('bg-neutral-100', 'text-neutral-600');
+      btn.classList.add('bg-neutral-900', 'text-white');
+      const activePage = document.querySelector('.page.active');
+      activePage.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = '';
+          card.style.animation = 'none';
+          card.offsetHeight;
+          card.style.animation = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function addToCart(productName) {
+      showToast('تمت إضافة "' + productName + '" إلى السلة ✓');
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toastMsg');
+      msg.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
